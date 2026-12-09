@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field has unrestricted characteristic and the carrier has no finite-dimensionality requirement. A zero product yields zero commutators everywhere and fails the Lie simplicity premise.",
+      "clause": "algebra-and-scalar-domain",
+      "conclusion": "The data give the commutative nonassociative F-algebra used for the subsequent axis conditions and for both simplicity predicates.",
+      "definitions": "Linearity of L in a and linearity of each endomorphism L a in its argument give the two linearity conditions for multiplication.",
+      "dependencies": "The Field, AddCommGroup and Module structures and the iterated use of LinearMap supply the scalar and additive operations needed for this encoding.",
+      "hypotheses": "The universally quantified equation L a b = L b a expresses commutativity for the entire module. The algebra need not carry a unit or satisfy associativity.",
+      "nonvacuity": "Over ℚ the componentwise product of the rational spin factor and a scalar copy is commutative and bilinear, and supports the primitive axes used in the counterexample.",
+      "quantifiers": "The outer binders range over every field and carrier in the base Lean universe, every module structure, and every bilinear product presented by L.",
+      "scope_and_credit": "The paper defines the commutative algebra over a field before Definition 2.2. Lean fixes a base universe for the carrier and field, which contains the finite-dimensional rational witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A listed eigenvalue may have zero eigenspace. The 1-eigenspace is nonzero because it contains a nonzero idempotent, so a label 1 is necessary for the cover.",
+      "clause": "axes-and-eigenspaces",
+      "conclusion": "Eigenspaces at distinct field elements are linearly independent as a family, so the supremum equation gives the direct-sum decomposition required in Definition 2.3(a).",
+      "definitions": "Module.End.eigenspace is the kernel of L a minus the indicated scalar multiple of the identity. F ∙ a is the one-generated submodule appearing in Definition 2.4.",
+      "dependencies": "Mathlib supplies kernels and independence of distinct eigenspaces through Module.End.eigenspace and Module.End.eigenspaces_iSupIndep.",
+      "hypotheses": "The axis is nonzero and satisfies L a a = a, the 1-eigenspace is the line it spans, and the supremum of all labelled eigenspaces covers the carrier.",
+      "nonvacuity": "For a scalar summand axis in the rational counterexample, its scalar line is the 1-eigenspace and the spin factor is the 0-eigenspace.",
+      "quantifiers": "Every a in the chosen generating set is tested using the same F and multiplication, and its eigenspaces are indexed by the shared scalar label set.",
+      "scope_and_credit": "Definitions 2.2–2.5 specify these conditions. The paragraph after Definition 2.5 says the survey assumes primitive axes unless it states otherwise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty fusion output gives the zero submodule, so a blank cell such as 1 with 0 in the Jordan-half table requires the products to vanish.",
+      "clause": "common-fusion-law",
+      "conclusion": "Membership of L x y in the output subspace for each pair means the entire product of the two eigenspaces is contained in that subspace by bilinearity.",
+      "definitions": "The output of fusion r s is a set of permitted labels. The supremum of its eigenspaces represents the subspace spanned by all permitted components.",
+      "dependencies": "Definition 2.1 supplies the set-valued law and Definition 2.3(b) supplies the product inclusion. Mathlib's submodule supremum works for arbitrary output sets.",
+      "hypotheses": "The outer premises require 1 to be a label and ensure each output for labelled inputs is a subset of the common label set. Inputs outside that set are unused.",
+      "nonvacuity": "The rational Jordan-half table uses the three distinct labels 1, 0 and 1/2 and has closed outputs, including the two-label output for 1/2 with itself.",
+      "quantifiers": "For each tested axis, every ordered pair of scalar labels and every pair of vectors in the corresponding eigenspaces satisfies the fusion inclusion.",
+      "scope_and_credit": "The survey's Definition 2.1 allows arbitrary label sets. The Jordan-half table in Figures 3–4 supplies an instance used in the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero submodule is closed under multiplication, so empty X generates only the zero carrier. The resulting Lie span is zero and fails Lie simplicity.",
+      "clause": "generating-axes",
+      "conclusion": "The condition is equivalent to the generated subalgebra being A, since that generated subalgebra is the intersection of all product-closed submodules containing X.",
+      "definitions": "An F-submodule closed under the algebra product is an F-subalgebra in the nonunital sense used for algebra generation. The whole carrier is the top submodule.",
+      "dependencies": "Definition 2.5 and the following paragraph supply generation by a specified set. The encoding uses submodule inclusion and closure under the product.",
+      "hypotheses": "Whenever S contains X and is closed under L x y for x and y in S, the hypothesis requires S to be the whole algebra.",
+      "nonvacuity": "The six signed coordinate axes linearly span the rational spin factor, and the additional scalar idempotent spans the scalar summand. The seven axes therefore generate their direct sum.",
+      "quantifiers": "For each given X every member is a primitive axis, and every F-submodule S containing X is tested for closure under all pairs of its elements.",
+      "scope_and_credit": "The quantifier ranges over all specified generating sets as in Problem 3.20. The paper raises changing a generating set as the separate Problem 3.17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal axes give the zero commutator. The empty generating family again gives the zero Lie algebra, so this case cannot meet the subsequent simplicity assumption.",
+      "clause": "selected-inner-lie-algebra",
+      "conclusion": "The Lie span in the ambient endomorphism algebra is exactly the inner Lie algebra DA_X in Definitions 3.15–3.16.",
+      "definitions": "The chosen associative-ring Lie bracket on Module.End is the difference of the two compositions. LieSubalgebra.lieSpan gives the smallest Lie subalgebra containing those commutators.",
+      "dependencies": "The target uses Mathlib's LieRing.ofAssociativeRing on Module.End and LieSubalgebra.lieSpan for linear and bracket closure.",
+      "hypotheses": "The definition uses F-linear left multiplications, which are endomorphisms by bilinearity, and the pair of axis witnesses must each lie in X.",
+      "nonvacuity": "The rational coordinate spin axes give commutators whose vector blocks span all three elementary skew blocks, yielding a nonabelian Lie algebra.",
+      "quantifiers": "The commutator generating set ranges over all ordered pairs of axes in the chosen X, and Lie span is taken over the same field F.",
+      "scope_and_credit": "Definitions 3.15–3.16 use pairs from X. The formalization requires neither a derivation identity nor any comparison with the inner Lie algebra for a different generating set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lie simplicity forces a nonzero commutator among the generators and hence excludes zero multiplication. The convention requiring nonzero multiplication for algebra simplicity gives the same implication here.",
+      "clause": "simplicity-implication",
+      "conclusion": "The arrow goes from Lie simplicity to the assertion that each multiplication ideal is zero or the whole algebra, as in the second sentence of Problem 3.20.",
+      "definitions": "Mathlib LieAlgebra.IsSimple requires nonabelianness and the Lie ideal dichotomy. For the commutative algebra a left-multiplication-stable submodule is an ideal.",
+      "dependencies": "The frozen target relies on the Mathlib simple Lie algebra predicate and the submodule ideal condition. The refutation specializes the quantifiers to the rational Jordan-half case.",
+      "hypotheses": "The axial and generation requirements precede the simple inner Lie premise. The premise admits decomposable axial algebras with suitably chosen axes.",
+      "nonvacuity": "The rational spin factor plus the extra scalar line meets the antecedent since its selected Lie span is isomorphic to so₃(ℚ). The scalar line violates the consequent.",
+      "quantifiers": "For all preceding axial data, the antecedent is Lie simplicity of the associated DA_X. The conclusion tests every multiplication ideal of the same carrier.",
+      "scope_and_credit": "The second sentence of Problem 3.20 is open in the fixed preprint and carries Gorshkov's attribution. The independent first sentence and TrureTuring's counterexample have distinct roles.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0f24eba31edda4efb1e89fb1e7906a12f466e26342656f4f4ecb769e623c5f3",
+  "repository": "lean4human/L4H-20261209-104304-826A-AxialInnerLieSimplicityConverse",
+  "reviewer_operation": "site-review-vMmtueAIc8C30WIyaYk37bnRPV987Ekt4YB0smjA_-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definitions 2.1–2.5 of the fixed preprint specify the common fusion law, the eigenspace conditions and generation by primitive axes, with the text after Definition 2.5 making primitivity the default. Definitions 3.15–3.16 specify the commutators in the Lie algebra of linear endomorphisms and their Lie closure for the chosen set X. The second sentence of Problem 3.20 carries over this setting and gives the implication from Lie simplicity to algebra simplicity. The first sentence is a separate question. The frozen files agree on the data and ideal condition in the base Lean universe. The paper credits Ilya Gorshkov with the question and the TrureTuring counterexample is later work.",
+  "source_digest": "b719571d921d84432700ca88ed40b4c6cb86e94de5c0dd53684aef7ac8397fcb",
+  "target_id": "proposition"
+}
