@@ -24,6 +24,30 @@
           "value": "此问考察由指定生成轴的乘法算子交换子生成的李代数，能否检测轴代数中的非零真理想。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty fusion outputs represent the zero submodule. An empty generating set, a zero carrier or an abelian inner Lie algebra cannot satisfy the simple inner Lie premise.",
+        "correspondence": {
+          "conclusion": "Every multiplication ideal of the axial algebra equals the zero ideal or the entire algebra.",
+          "correspondence": "Distinct eigenspaces are independent over a field, so their supremum being top represents the direct-sum decomposition. Multiplicatively closed submodules represent subalgebras, and submodules stable under all left multiplications represent ideals by commutativity.",
+          "definitions": "Definitions 2.1–2.5, pp. 3–4, give fusion laws, eigenspaces, axes, primitivity and algebra generation. Definitions 3.15–3.16, p. 12, give the commutator and its selected-axis Lie closure.",
+          "hypotheses": "A field, a commutative bilinear multiplication, a common fusion law containing 1, and a specified generating set of primitive axes give the axial algebra. The selected inner Lie algebra is simple.",
+          "reviewer": "site-review-vMmtueAIc8C30WIyaYk37bnRPV987Ekt4YB0smjA_-8",
+          "scope": "The second sentence is attributed to Ilya Gorshkov. The first sentence asks the independent forward implication. The Lean quantifiers use the base universe for the field and carrier, with no dimension, characteristic, or connectedness restriction.",
+          "source_statement": "Problem 3.20, second sentence, §3.3, p. 13 of arXiv:2606.30048v1, asks whether simplicity of the selected inner Lie algebra implies simplicity of the axial algebra."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib linear endomorphisms, eigenspaces and Lie spans. The later counterexample uses the rational spin factor and the simplicity of the three-dimensional orthogonal Lie algebra.",
+        "domains": "The Lean proposition ranges over fields and module carriers in Type, bilinear products encoded by linear maps into module endomorphisms, scalar label sets, fusion tables and generating axis sets.",
+        "evidence": {
+          "audit_sha256": "011b6142d63550d5e133336a1b0cd50d6e8a53110de0c017d0d0859d09807f3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0f24eba31edda4efb1e89fb1e7906a12f466e26342656f4f4ecb769e623c5f3"
+        },
+        "nonvacuity": "The finite-dimensional rational spin factor with an extra scalar summand has the seven required axes and a simple selected inner Lie algebra isomorphic to so₃(ℚ). Its extra scalar line is a proper ideal.",
+        "preparer": "site-publication-a524c31c079e85349c1bad1d59f1891a609e4041",
+        "reviewer": "site-review-vMmtueAIc8C30WIyaYk37bnRPV987Ekt4YB0smjA_-8",
+        "source_sha256": "b719571d921d84432700ca88ed40b4c6cb86e94de5c0dd53684aef7ac8397fcb",
+        "target_digest": "368c2edb7a55aa0e0265f8b822ede1297a58c1bb09bc4dc99d7546129578be41"
+      },
       "source": {
         "authors": [
           "Ilya Gorshkov"
@@ -34,7 +58,7 @@
         "revision": "a524c31c079e85349c1bad1d59f1891a609e4041",
         "sha256": "b719571d921d84432700ca88ed40b4c6cb86e94de5c0dd53684aef7ac8397fcb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "368c2edb7a55aa0e0265f8b822ede1297a58c1bb09bc4dc99d7546129578be41"
     }
   }
