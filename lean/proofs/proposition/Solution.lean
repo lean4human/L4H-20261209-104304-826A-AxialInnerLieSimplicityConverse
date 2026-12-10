@@ -23,7 +23,7 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
     intro r hr s hs
     simp only [labels, Set.mem_insert_iff, Set.mem_singleton_iff] at hr hs
     rcases hr with rfl | rfl | rfl <;> rcases hs with rfl | rfl | rfl <;>
-      simp [labels, fusion, half_ne_zero, half_ne_one, Set.insert_subset_iff]
+      simp [labels, fusion, Set.insert_subset_iff]
   have haxis : ∀ a ∈ X, axialConverseIsAxis L labels fusion a := by
     intro a ha
     obtain ⟨hne, hid, hline, hsum, h11, h10, h1h, h00, h0h, hhh⟩ := haxes a ha
@@ -35,8 +35,12 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
     · intro r hr s hs x hx y hy
       simp only [labels, Set.mem_insert_iff, Set.mem_singleton_iff] at hr hs
       rcases hr with rfl | rfl | rfl <;> rcases hs with rfl | rfl | rfl
+      -- Keep the fusion goals in the eigenspace form used by the upstream rules.
       all_goals
-        simp [fusion, axialConverseEigenspaceSum, half_ne_zero, half_ne_one, sSup_insert]
+        simp only [fusion, eq_self, one_ne_zero, zero_ne_one, half_ne_zero, half_ne_one,
+          ite_true, ite_false, axialConverseEigenspaceSum, Set.image_empty,
+          Set.image_singleton, Set.image_insert_eq, sSup_empty, sSup_singleton, sSup_insert,
+          Submodule.mem_bot]
       · exact h11 x hx y hy
       · exact h10 x hx y hy
       · exact h1h x hx y hy
